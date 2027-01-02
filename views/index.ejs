@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniShop - Sklep internetowy</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>MiniShop</h1>
+
+    <nav>
+        <a href="/">Strona główna</a>
+        <a href="/login">Logowanie</a>
+        <a href="/register">Rejestracja</a>
+        <a href="/cart">Koszyk</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Witaj w MiniShop!</h2>
+        <p>Znajdź produkty dla siebie.</p>
+
+        <form action="/search" method="GET">
+            <input
+                type="text"
+                name="q"
+                placeholder="Czego szukasz?"
+                value="<%= search %>"
+            >
+
+            <button type="submit">Szukaj</button>
+        </form>
+    </section>
+
+    <section class="products">
+        <h2>Nasze produkty</h2>
+
+        <div class="product-list">
+
+            <% products.forEach(product => { %>
+
+                <div class="product-card">
+
+                    <img src="<%= product.image %>" alt="<%= product.name %>">
+
+                    <h3><%= product.name %></h3>
+
+                    <p><%= product.description %></p>
+
+                    <strong><%= product.price.toFixed(2) %> zł</strong>
+
+                    <a href="/product/<%= product.id %>" class="button">
+                        Zobacz produkt
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+            <% if (products.length === 0) { %>
+                <p>Nie znaleziono produktów.</p>
+            <% } %>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>MiniShop &copy; 2027</p>
+</footer>
+
+</body>
+</html>

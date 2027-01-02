@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title><%= product.name %> - MiniShop</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>MiniShop</h1>
+    <nav>
+        <a href="/">Powrót do sklepu</a>
+    </nav>
+</header>
+
+<main class="product-details">
+
+    <img src="<%= product.image %>" alt="<%= product.name %>">
+
+    <div>
+        <h2><%= product.name %></h2>
+
+        <p><%= product.description %></p>
+
+        <h3><%= product.price.toFixed(2) %> zł</h3>
+
+        <a href="/" class="button">Powrót</a>
+    </div>
+
+</main>
+
+</body>
+</html>
